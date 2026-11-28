@@ -1929,8 +1929,8 @@ body .content a:hover { color: #ffffff; }
 .kontakt-list {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    max-width: 560px;
+    gap: 12px;
+    max-width: 470px;
     margin: 0 auto;
 }
 /* wiersz kontaktu: gif + nazwa + strzalka + klikalny adres */
@@ -1938,10 +1938,8 @@ body .content a:hover { color: #ffffff; }
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
-    padding: 16px 20px;
-    min-height: 126px;
-    flex-wrap: nowrap;
+    gap: 12px;
+    padding: 12px 16px;
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.06);
@@ -1951,14 +1949,13 @@ body .content a:hover { color: #ffffff; }
 .kontakt-gif {
     flex-shrink: 0;
     width: auto;
-    height: 92px;
+    height: 44px;
     display: block;
     image-rendering: pixelated;
-    border-radius: 4px;
 }
 .kontakt-kind {
     flex-shrink: 0;
-    font-size: 1.05rem;
+    font-size: 0.95rem;
     letter-spacing: 1px;
     color: #ffcccc;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
@@ -1970,7 +1967,7 @@ body .content a:hover { color: #ffffff; }
     flex: 0 0 auto;
     padding: 2px 5px;
     font-family: inherit;
-    font-size: 1.05rem;
+    font-size: 0.95rem;
     text-align: left;
     color: #ffffff;
     cursor: pointer;
