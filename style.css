@@ -1762,11 +1762,17 @@ body .content a:hover { color: #ffffff; }
     gap: 14px;
     flex-wrap: wrap;
 }
+.budowa-gif {
+    gap: 22px;
+    margin-top: 0.4rem;
+}
 .budowa-gif a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 14px;
+    min-width: 148px;
+    min-height: 118px;
+    padding: 16px 18px;
     border: 2px solid #c8001a;
     border-radius: 8px;
     background: rgba(20, 0, 3, 0.45);
@@ -1784,6 +1790,9 @@ body .content a:hover { color: #ffffff; }
     image-rendering: pixelated;
     max-width: 100%;
     height: auto;
+    min-width: 118px;
+    transform: scale(1.6);
+    transform-origin: center;
 }
 @media (max-width: 768px) {
     .budowa-title { font-size: 1.4rem; letter-spacing: 4px; }
