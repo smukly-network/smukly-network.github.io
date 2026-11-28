@@ -52,16 +52,16 @@
                             <div class="info-value" data-i18n="info_st_status_value">POŁĄCZONO (v.2.0)</div>
                         </div>
                         <div class="info-box">
-                            <span class="info-label" data-i18n="info_st_visits">ODWIEDZINY:</span>
-                            <div class="info-value" id="infoVisits">-</div>
+                            <span class="info-label" data-i18n="info_st_theme">TEMAT DNIA:</span>
+                            <div class="info-value" id="infoTheme">-</div>
                         </div>
                     </div>
 
                     <hr class="info-sep">
 
                     <div class="info-qa">
-                        <h2 class="info-qa-title" data-i18n="info_qa_title">Q&A</h2>
-                        <button type="button" class="info-qa-btn" disabled data-i18n="info_qa_btn">Q&A - W BUDOWIE</button>
+                        <h2 class="info-qa-title" data-i18n="info_qa_title">Q&amp;A</h2>
+                        <button type="button" class="info-qa-btn" disabled data-i18n="info_qa_btn">Q&amp;A - W BUDOWIE</button>
                         <p class="info-qa-note" data-i18n="info_qa_note">Już wkrótce będzie tu można rzucać pytaniami. (w budowie)</p>
                     </div>
                 </div>
@@ -79,12 +79,15 @@
                         const d = document.getElementById("infoDay");
                         if (d) d.textContent = ((lang === "en") ? en : pl)[now.getDay()];
                     }
-                    let n = 0;
-                    try { n = parseInt(localStorage.getItem("sn_visits") || "0", 10) || 0; } catch (e) { n = 0; }
-                    n += 1;
-                    try { localStorage.setItem("sn_visits", String(n)); } catch (e) {}
-                    const v = document.getElementById("infoVisits");
-                    if (v) v.textContent = n;
+                    const themesPl = ["retro i stare konsole", "muzyka z lat 80.", "fizyczne media", "GTA IV", "klimat internetu", "Xbox 360", "poezja", "winamp i mp3"];
+                    const themesEn = ["retro and old consoles", "80s music", "physical media", "GTA IV", "the vibe of the internet", "Xbox 360", "poetry", "winamp and mp3"];
+                    const day = new Date().getDay();
+                    const t = document.getElementById("infoTheme");
+                    if (t) {
+                        const lang = localStorage.getItem("sn_lang") || "pl";
+                        const arr = (lang === "en") ? themesEn : themesPl;
+                        t.textContent = arr[day % arr.length];
+                    }
                     tick();
                     setInterval(tick, 1000);
                 })();
@@ -155,7 +158,7 @@
                 info_st_day: "DZIEŃ:",
                 info_st_status: "STATUS SIECI:",
                 info_st_status_value: "POŁĄCZONO (v.2.0)",
-                info_st_visits: "ODWIEDZINY:",
+                info_st_theme: "TEMAT DNIA:",
                 info_qa_title: "Q&A",
                 info_qa_btn: "Q&A - W BUDOWIE",
                 info_qa_note: "Już wkrótce będzie tu można rzucać pytaniami. (w budowie)",
@@ -178,7 +181,7 @@
                 info_st_day: "DAY:",
                 info_st_status: "NETWORK STATUS:",
                 info_st_status_value: "CONNECTED (v.2.0)",
-                info_st_visits: "VISITS:",
+                info_st_theme: "THEME OF THE DAY:",
                 info_qa_title: "Q&A",
                 info_qa_btn: "Q&A - UNDER CONSTRUCTION",
                 info_qa_note: "Soon you will be able to throw questions in here. (under construction)",
