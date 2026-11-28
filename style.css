@@ -1888,3 +1888,134 @@ body .content a:hover { color: #ffffff; }
     .blog-title { font-size: 1.3rem; letter-spacing: 3px; }
     .blog-post { padding: 10px 12px; }
 }
+
+
+/* ============================================================
+   KONTAKT - napis, kontakty i kopiowanie (dodane na koncu)
+   ============================================================ */
+.kontakt { text-align: center; position: relative; }
+.kontakt-title {
+    margin: 0.3rem 0 0.6rem;
+    font-size: 2.1rem;
+    font-weight: bold;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(255, 70, 70, 0.75), 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+.kontakt-lead {
+    max-width: 500px;
+    margin: 0 auto 1.3rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #ffe4e4;
+    opacity: 0.95;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+.kontakt-sep {
+    margin: 0 auto 1.2rem;
+    width: 62%;
+    height: 1px;
+    border: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 90, 90, 0.85), transparent);
+}
+.kontakt-sub {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: #ffd9d9;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+.kontakt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 470px;
+    margin: 0 auto;
+}
+/* wiersz kontaktu: gif + nazwa + strzalka + klikalny adres */
+.kontakt-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+.kontakt-gif {
+    flex-shrink: 0;
+    width: auto;
+    height: 26px;
+    display: block;
+    image-rendering: pixelated;
+}
+.kontakt-kind {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    color: #ffcccc;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+.kontakt-arrow { color: #ff8080; }
+/* sam napis do skopiowania - bez ramki, z podkresleniem po najechaniu */
+.kontakt-copy {
+    flex: 1 1 auto;
+    padding: 3px 4px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    text-align: left;
+    color: #ffffff;
+    cursor: pointer;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    transition: color 0.2s ease, text-shadow 0.2s ease, background 0.2s ease;
+}
+.kontakt-copy:hover {
+    color: #fff0f0;
+    background: rgba(255, 255, 255, 0.10);
+    text-shadow: 0 0 10px rgba(255, 100, 100, 0.95);
+}
+.kontakt-copy:active { transform: scale(0.98); }
+.kontakt-note {
+    max-width: 500px;
+    margin: 1.5rem auto 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #ffe4e4;
+    opacity: 0.85;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+/* powiadomienie o skopiowaniu */
+.copy-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translate(-50%, 14px);
+    padding: 10px 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #ffffff;
+    border: 1px solid rgba(255, 200, 200, 0.75);
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(200, 0, 26, 0.9) 0%, rgba(110, 0, 14, 0.92) 100%);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 60, 60, 0.7);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 999;
+}
+.copy-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+@media (max-width: 768px) {
+    .kontakt-title { font-size: 1.35rem; letter-spacing: 4px; }
+    .kontakt-item { flex-wrap: wrap; }
+    .kontakt-copy { font-size: 0.8rem; }
+}
