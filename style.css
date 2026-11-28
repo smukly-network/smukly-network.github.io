@@ -1755,22 +1755,26 @@ body .content a:hover { color: #ffffff; }
     opacity: 0.95;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
-/* TRZY KAFLE Z GIFAMI - rowna wielkosc, wysrodkowane */
+
+/* GIFY: duzy Under Construction u gory, dwa male pod nim */
 .budowa-gif {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+.bg-row {
     display: flex;
     justify-content: center;
     align-items: stretch;
-    gap: 18px;
-    flex-wrap: wrap;
+    gap: 16px;
 }
 .budowa-gif a {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 224px;
-    height: 178px;
     box-sizing: border-box;
-    padding: 12px;
+    padding: 10px;
     border: 2px solid #c8001a;
     border-radius: 8px;
     background: rgba(20, 0, 3, 0.5);
@@ -1791,27 +1795,19 @@ body .content a:hover { color: #ffffff; }
     height: auto;
     object-fit: contain;
 }
+/* duzy kafel - dlugosc dwoch malych + odstep */
+.budowa-gif a.bg-big {
+    width: 428px;
+    height: 150px;
+}
+/* dwa male kafle - identyczny rozmiar */
+.budowa-gif a.bg-small {
+    width: 206px;
+    height: 130px;
+}
 @media (max-width: 768px) {
     .budowa-title { font-size: 1.4rem; letter-spacing: 4px; }
-    .budowa-gif a { width: 100%; max-width: 320px; height: 170px; }
-}
-
-
-/* ============================================================
-   SZTUKA - podpis nad gifami i linia (dodane na koncu)
-   ============================================================ */
-.budowa-sep {
-    margin: 1.6rem auto 1.4rem;
-    width: 62%;
-    height: 1px;
-    border: 0;
-    background: linear-gradient(90deg, transparent, rgba(255, 90, 90, 0.85), transparent);
-}
-.budowa-gif-label {
-    margin: 0 0 1.2rem;
-    font-size: 0.9rem;
-    letter-spacing: 1px;
-    color: #ffdada;
-    opacity: 0.9;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    .budowa-gif a.bg-big { width: 100%; max-width: 428px; }
+    .bg-row { flex-wrap: wrap; }
+    .budowa-gif a.bg-small { width: 100%; max-width: 206px; }
 }
