@@ -79,15 +79,21 @@
                         const d = document.getElementById("infoDay");
                         if (d) d.textContent = ((lang === "en") ? en : pl)[now.getDay()];
                     }
-                    const themesPl = ["retro i stare konsole", "muzyka z lat 80.", "fizyczne media", "GTA IV", "klimat internetu", "Xbox 360", "poezja", "winamp i mp3"];
-                    const themesEn = ["retro and old consoles", "80s music", "physical media", "GTA IV", "the vibe of the internet", "Xbox 360", "poetry", "winamp and mp3"];
-                    const day = new Date().getDay();
-                    const t = document.getElementById("infoTheme");
-                    if (t) {
+                    function themeOfDay() {
+                        const t = document.getElementById("infoTheme");
+                        if (!t) return;
                         const lang = localStorage.getItem("sn_lang") || "pl";
-                        const arr = (lang === "en") ? themesEn : themesPl;
-                        t.textContent = arr[day % arr.length];
+                        const pool = (i18n[lang] || i18n.pl);
+                        let n = 0;
+                        while (pool && pool["theme_day_" + n] !== undefined) n++;
+                        if (n === 0) return;
+                        const idx = Math.floor(Date.now() / 86400000) % n;
+                        t.textContent = pool["theme_day_" + idx];
                     }
+                    themeOfDay();
+                    document.querySelectorAll(".lang-switch button").forEach((b) => {
+                        b.addEventListener("click", () => setTimeout(themeOfDay, 30));
+                    });
                     tick();
                     setInterval(tick, 1000);
                 })();
@@ -159,6 +165,17 @@
                 info_st_status: "STATUS SIECI:",
                 info_st_status_value: "POŁĄCZONO (v.2.0)",
                 info_st_theme: "TEMAT DNIA:",
+                theme_day_0: "poezja",
+                theme_day_1: "sens",
+                theme_day_2: "zbyteczność",
+                theme_day_3: "uległość",
+                theme_day_4: "myśli",
+                theme_day_5: "dusza",
+                theme_day_6: "powtarzalność",
+                theme_day_7: "umysł",
+                theme_day_8: "kreacja",
+
+
                 info_qa_title: "Q&A",
                 info_qa_btn: "Q&A - W BUDOWIE",
                 info_qa_note: "Już wkrótce będzie tu można rzucać pytaniami. (w budowie)",
@@ -182,6 +199,17 @@
                 info_st_status: "NETWORK STATUS:",
                 info_st_status_value: "CONNECTED (v.2.0)",
                 info_st_theme: "THEME OF THE DAY:",
+                theme_day_0: "poetry",
+                theme_day_1: "sense",
+                theme_day_2: "superfluity",
+                theme_day_3: "submission",
+                theme_day_4: "thoughts",
+                theme_day_5: "soul",
+                theme_day_6: "repetition",
+                theme_day_7: "mind",
+                theme_day_8: "creation",
+
+
                 info_qa_title: "Q&A",
                 info_qa_btn: "Q&A - UNDER CONSTRUCTION",
                 info_qa_note: "Soon you will be able to throw questions in here. (under construction)",
