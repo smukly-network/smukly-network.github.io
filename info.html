@@ -26,7 +26,7 @@
                 <a href="sztuka.html"><img src="(remont)_icon.png" alt=""><span class="nav-label nav-label-long" data-i18n="nav_art">(REMONT)</span></a>
                 <a href="blog.html"><img src="blog_icon.png" alt=""><span class="nav-label" data-i18n="nav_blog">BLOG</span></a>
                 <a href="kontakt.html"><img src="kontakt_icon.ico" alt=""><span class="nav-label" data-i18n="nav_contact">KONTAKT</span></a>
-                <a href="info.html" class="menu-info-bottom active" data-i18n="nav_info">INFO</a>
+                <a href="info.html" class="active" class="menu-info-bottom active" data-i18n="nav_info">INFO</a>
             </div>
             <div class="content">
                 <div class="info">
@@ -65,39 +65,6 @@
                         <p class="info-qa-note" data-i18n="info_qa_note">Już wkrótce będzie tu można rzucać pytaniami. (w budowie)</p>
                     </div>
                 </div>
-
-                <script>
-                (function () {
-                    const pl = ["niedziela","poniedziałek","wtorek","środa","czwartek","piątek","sobota"];
-                    const en = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-                    function tick() {
-                        const lang = localStorage.getItem("sn_lang") || "pl";
-                        const now = new Date();
-                        const pad = (n) => String(n).padStart(2, "0");
-                        const el = document.getElementById("infoClock");
-                        if (el) el.textContent = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
-                        const d = document.getElementById("infoDay");
-                        if (d) d.textContent = ((lang === "en") ? en : pl)[now.getDay()];
-                    }
-                    function themeOfDay() {
-                        const t = document.getElementById("infoTheme");
-                        if (!t) return;
-                        const lang = localStorage.getItem("sn_lang") || "pl";
-                        const pool = (i18n[lang] || i18n.pl);
-                        let n = 0;
-                        while (pool && pool["theme_day_" + n] !== undefined) n++;
-                        if (n === 0) return;
-                        const idx = Math.floor(Date.now() / 86400000) % n;
-                        t.textContent = pool["theme_day_" + idx];
-                    }
-                    themeOfDay();
-                    document.querySelectorAll(".lang-switch button").forEach((b) => {
-                        b.addEventListener("click", () => setTimeout(themeOfDay, 30));
-                    });
-                    tick();
-                    setInterval(tick, 1000);
-                })();
-                </script>
             </div>
             <div class="sidebar">
                 <div class="sidebar-top">
@@ -165,6 +132,9 @@
                 info_st_status: "STATUS SIECI:",
                 info_st_status_value: "POŁĄCZONO (v.2.0)",
                 info_st_theme: "TEMAT DNIA:",
+                info_qa_title: "Q&A",
+                info_qa_btn: "Q&A - W BUDOWIE",
+                info_qa_note: "Już wkrótce będzie tu można rzucać pytaniami. (w budowie)",
                 theme_day_0: "poezja",
                 theme_day_1: "sens",
                 theme_day_2: "zbyteczność",
@@ -174,11 +144,6 @@
                 theme_day_6: "powtarzalność",
                 theme_day_7: "umysł",
                 theme_day_8: "kreacja",
-
-
-                info_qa_title: "Q&A",
-                info_qa_btn: "Q&A - W BUDOWIE",
-                info_qa_note: "Już wkrótce będzie tu można rzucać pytaniami. (w budowie)",
                 footer: "© 2026 SMUKLY NETWORK - NIE BŁĄDŹ W ŚWIECIE"
             },
             en: {
@@ -199,6 +164,9 @@
                 info_st_status: "NETWORK STATUS:",
                 info_st_status_value: "CONNECTED (v.2.0)",
                 info_st_theme: "THEME OF THE DAY:",
+                info_qa_title: "Q&A",
+                info_qa_btn: "Q&A - UNDER CONSTRUCTION",
+                info_qa_note: "Soon you will be able to throw questions in here. (under construction)",
                 theme_day_0: "poetry",
                 theme_day_1: "sense",
                 theme_day_2: "superfluity",
@@ -208,11 +176,6 @@
                 theme_day_6: "repetition",
                 theme_day_7: "mind",
                 theme_day_8: "creation",
-
-
-                info_qa_title: "Q&A",
-                info_qa_btn: "Q&A - UNDER CONSTRUCTION",
-                info_qa_note: "Soon you will be able to throw questions in here. (under construction)",
                 footer: "© 2026 SMUKLY NETWORK - DON'T LOSE YOUR WAY"
             }
         };
@@ -227,7 +190,43 @@
             });
             document.getElementById("btnPl").classList.toggle("active", lang === "pl");
             document.getElementById("btnEn").classList.toggle("active", lang === "en");
+            if (window.infoRefresh) window.infoRefresh();
         }
+
+        // --- INFO: zegar / dzien / temat dnia ---
+        (function () {
+            var daysPl = ["niedziela","poniedziałek","wtorek","środa","czwartek","piątek","sobota"];
+            var daysEn = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+            var themesPl = ["poezja","sens","zbyteczność","uległość","myśli","dusza","powtarzalność","umysł","kreacja"];
+            var themesEn = ["poetry","sense","superfluity","submission","thoughts","soul","repetition","mind","creation"];
+
+            function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+            function refresh() {
+                var lang = localStorage.getItem("sn_lang") || "pl";
+                var now = new Date();
+                var clock = document.getElementById("infoClock");
+                var day = document.getElementById("infoDay");
+                var theme = document.getElementById("infoTheme");
+                if (clock) clock.textContent = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+                if (day) day.textContent = (lang === "en" ? daysEn : daysPl)[now.getDay()];
+                if (theme) {
+                    var list = (lang === "en" ? themesEn : themesPl);
+                    theme.textContent = list[Math.floor(Date.now() / 86400000) % list.length];
+                }
+            }
+
+            window.infoRefresh = refresh;
+            refresh();
+            setInterval(function () {
+                var lang = localStorage.getItem("sn_lang") || "pl";
+                var clock = document.getElementById("infoClock");
+                if (clock) {
+                    var now = new Date();
+                    clock.textContent = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+                }
+            }, 1000);
+        })();
 
         setLang(localStorage.getItem("sn_lang") || "pl");
         localStorage.removeItem("sn_theme");
