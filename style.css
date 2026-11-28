@@ -1769,7 +1769,7 @@ body .content a:hover { color: #ffffff; }
     align-items: stretch;
     gap: 16px;
 }
-.budowa-gif a {
+.budowa-gif div.bg-big, .budowa-gif div.bg-small {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1781,12 +1781,12 @@ body .content a:hover { color: #ffffff; }
     box-shadow: 0 0 0 1px #000, 0 4px 14px rgba(0, 0, 0, 0.4);
     transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
-.budowa-gif a:hover {
+.budowa-gif div.bg-big:hover, .budowa-gif div.bg-small:hover {
     transform: translateY(-3px);
     border-color: #ff6b6b;
     box-shadow: 0 0 0 1px #000, 0 0 18px rgba(255, 60, 60, 0.85), 0 8px 18px rgba(0, 0, 0, 0.5);
 }
-.budowa-gif a:active { transform: translateY(1px) scale(0.97); }
+
 .budowa-gif img {
     display: block;
     max-width: 100%;
@@ -1796,18 +1796,20 @@ body .content a:hover { color: #ffffff; }
     object-fit: contain;
 }
 /* duzy kafel - dlugosc dwoch malych + odstep */
-.budowa-gif a.bg-big {
+.budowa-gif div.bg-big {
     width: 428px;
-    height: 150px;
+    height: 170px;
+    padding: 4px;
 }
 /* dwa male kafle - identyczny rozmiar */
-.budowa-gif a.bg-small {
+.budowa-gif div.bg-small {
     width: 206px;
     height: 130px;
+    padding: 5px;
 }
 @media (max-width: 768px) {
     .budowa-title { font-size: 1.4rem; letter-spacing: 4px; }
-    .budowa-gif a.bg-big { width: 100%; max-width: 428px; }
+    .budowa-gif div.bg-big { width: 100%; max-width: 428px; }
     .bg-row { flex-wrap: wrap; }
-    .budowa-gif a.bg-small { width: 100%; max-width: 206px; }
+    .budowa-gif div.bg-small { width: 100%; max-width: 206px; }
 }
