@@ -1813,3 +1813,78 @@ body .content a:hover { color: #ffffff; }
     .bg-row { flex-wrap: wrap; }
     .budowa-gif div.bg-small { width: 100%; max-width: 206px; }
 }
+
+
+/* ============================================================
+   BLOG - napis, linia i wpisy (dodane na koncu)
+   ============================================================ */
+.blog { text-align: center; }
+.blog-title {
+    margin: 0.3rem 0 0.5rem;
+    font-size: 2rem;
+    letter-spacing: 7px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(255, 70, 70, 0.75), 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+.blog-intro {
+    max-width: 480px;
+    margin: 0 auto 1.3rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #ffe4e4;
+    opacity: 0.95;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+.blog-sep {
+    margin: 0 auto 1.4rem;
+    width: 62%;
+    height: 1px;
+    border: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 90, 90, 0.85), transparent);
+}
+.blog-list {
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+/* wpis: nizszy, zgrabny, bez kursora lapki */
+.blog-post {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.blog-post:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.75);
+    transform: translateX(3px);
+    box-shadow: 0 0 14px rgba(255, 90, 90, 0.45);
+}
+.blog-date {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    color: #ffcccc;
+}
+.blog-sep-dot { opacity: 0.5; }
+.blog-name {
+    flex: 1 1 auto;
+    text-align: left;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+@media (max-width: 768px) {
+    .blog-title { font-size: 1.3rem; letter-spacing: 3px; }
+    .blog-post { padding: 10px 12px; }
+}
