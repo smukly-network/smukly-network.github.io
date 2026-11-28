@@ -1929,16 +1929,19 @@ body .content a:hover { color: #ffffff; }
 .kontakt-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    max-width: 470px;
+    gap: 16px;
+    max-width: 560px;
     margin: 0 auto;
 }
 /* wiersz kontaktu: gif + nazwa + strzalka + klikalny adres */
 .kontakt-item {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 9px 14px;
+    justify-content: center;
+    gap: 16px;
+    padding: 16px 20px;
+    min-height: 126px;
+    flex-wrap: nowrap;
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.06);
@@ -1948,37 +1951,44 @@ body .content a:hover { color: #ffffff; }
 .kontakt-gif {
     flex-shrink: 0;
     width: auto;
-    height: 26px;
+    height: 92px;
     display: block;
     image-rendering: pixelated;
+    border-radius: 4px;
 }
 .kontakt-kind {
     flex-shrink: 0;
-    font-size: 0.85rem;
+    font-size: 1.05rem;
     letter-spacing: 1px;
     color: #ffcccc;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 .kontakt-arrow { color: #ff8080; }
 /* sam napis do skopiowania - bez ramki, z podkresleniem po najechaniu */
+/* sam napis - tlo tylko na dlugosc tekstu */
 .kontakt-copy {
-    flex: 1 1 auto;
-    padding: 3px 4px;
+    flex: 0 0 auto;
+    padding: 2px 5px;
     font-family: inherit;
-    font-size: 0.88rem;
+    font-size: 1.05rem;
     text-align: left;
     color: #ffffff;
     cursor: pointer;
     border: 0;
     border-radius: 4px;
     background: transparent;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.4);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-    transition: color 0.2s ease, text-shadow 0.2s ease, background 0.2s ease;
+    transition: color 0.2s ease, text-shadow 0.2s ease, background 0.2s ease, text-decoration-color 0.2s ease;
 }
 .kontakt-copy:hover {
-    color: #fff0f0;
-    background: rgba(255, 255, 255, 0.10);
-    text-shadow: 0 0 10px rgba(255, 100, 100, 0.95);
+    color: #ffffff;
+    background: transparent;
+    text-decoration-color: #ff6060;
+    text-shadow: 0 0 8px rgba(255, 90, 90, 0.9);
 }
 .kontakt-copy:active { transform: scale(0.98); }
 .kontakt-note {
