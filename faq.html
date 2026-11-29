@@ -180,41 +180,6 @@
             if (window.infoRefresh) window.infoRefresh();
         }
 
-        // --- INFO: zegar / dzien / temat dnia ---
-        (function () {
-            var daysPl = ["niedziela","poniedziałek","wtorek","środa","czwartek","piątek","sobota"];
-            var daysEn = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-            var themesPl = ["poezja","sens","zbyteczność","uległość","myśli","dusza","powtarzalność","umysł","kreacja"];
-            var themesEn = ["poetry","sense","superfluity","submission","thoughts","soul","repetition","mind","creation"];
-
-            function pad(n) { return (n < 10 ? "0" : "") + n; }
-
-            function refresh() {
-                var lang = localStorage.getItem("sn_lang") || "pl";
-                var now = new Date();
-                var clock = document.getElementById("infoClock");
-                var day = document.getElementById("infoDay");
-                var theme = document.getElementById("infoTheme");
-                if (clock) clock.textContent = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
-                if (day) day.textContent = (lang === "en" ? daysEn : daysPl)[now.getDay()];
-                if (theme) {
-                    var list = (lang === "en" ? themesEn : themesPl);
-                    theme.textContent = list[Math.floor(Date.now() / 86400000) % list.length];
-                }
-            }
-
-            window.infoRefresh = refresh;
-            refresh();
-            setInterval(function () {
-                var lang = localStorage.getItem("sn_lang") || "pl";
-                var clock = document.getElementById("infoClock");
-                if (clock) {
-                    var now = new Date();
-                    clock.textContent = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
-                }
-            }, 1000);
-        })();
-
         setLang(localStorage.getItem("sn_lang") || "pl");
         localStorage.removeItem("sn_theme");
     </script>
