@@ -2304,16 +2304,16 @@ body .content a:hover { color: #ffffff; }
 .menu .menu-back {
     display: block;
     width: auto;
-    min-width: 116px;
-    max-width: 150px;
+    min-width: 92px;
+    max-width: 118px;
     box-sizing: border-box;
-    margin: 14px auto 0;
-    padding: 4px 12px;
-    line-height: 1.15;
+    margin: 12px auto 0;
+    padding: 3px 10px;
+    line-height: 1.1;
     font-family: 'Comfortaa', 'Fredoka', Verdana, sans-serif;
-    font-size: 0.7rem;
+    font-size: 0.64rem;
     font-weight: bold;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     text-decoration: none;
     text-align: center;
