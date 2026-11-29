@@ -2265,3 +2265,31 @@ body .content a:hover { color: #ffffff; }
     .faq-title { font-size: 1.4rem; letter-spacing: 5px; }
     .faq-list { max-width: 100%; }
 }
+
+
+/* ============================================================
+   FAQ - maly przycisk powrotu (dodane na koncu)
+   ============================================================ */
+.faq-back {
+    display: inline-block;
+    margin: 1.2rem auto 0;
+    padding: 7px 18px;
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #ffffff;
+    border: 1px solid rgba(255, 200, 200, 0.55);
+    border-radius: 8px;
+    background: rgba(120, 0, 14, 0.45);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.faq-back:hover {
+    transform: translateY(-2px);
+    border-color: #ffffff;
+    background: rgba(165, 10, 30, 0.6);
+    box-shadow: 0 0 14px rgba(255, 60, 60, 0.75);
+}
+.faq-back:active { transform: translateY(1px) scale(0.98); }
